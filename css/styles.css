@@ -142,11 +142,20 @@ header.framed{
 /* ===================== PRODUCTS ===================== */
 .grid{display:grid; gap:16px; margin-top: 64px;}
 .cols-3{grid-template-columns:repeat(3,1fr)}
-.product{display:flex; flex-direction:column; gap:10px; background:var(--card)}
+.product{display:flex; flex-direction:column; gap:10px; min-height:100%;}
 .thumb{aspect-ratio:4/3; border-bottom:var(--line); display:grid; place-items:center}
-.card-body{padding:12px}
-.price{display:flex; justify-content:space-between; align-items:center; border-top:var(--line); padding-top:8px; margin-top:8px; font-weight:700}
-
+.card-body{ display:flex; flex-direction:column; flex:1; padding:12px; }
+.card-body h3{ margin:0 0 8px 0; }
+.card-body p{ margin:0 0 12px 0; }
+.price{ font-weight:700 }
+.card-actions{
+  margin-top:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:var(--line);
+  padding-top:12px;
+}
 
 /* ===================== REVIEWS ===================== */
 .review{padding:14px; display:flex; flex-direction:column; gap:8px; background:var(--card)}
@@ -169,7 +178,30 @@ footer{margin-top:32px; border-top:var(--line); padding:24px 0}
 .cart-list{display:flex; flex-direction:column; gap:10px; max-height:40vh; overflow:auto; padding-right:4px}
 .cart-item{display:flex; justify-content:space-between; gap:10px; border:var(--line); padding:8px}
 .cart-total{display:flex; justify-content:space-between; border-top:var(--line); padding-top:10px; margin-top:10px; font-weight:700}
-.cart-actions{display:flex; gap:10px; margin-top:12px}
+.cart-actions{display:flex; gap:10px; margin-top:12px; background-color: rgb(200, 245, 3);}
+
+
+/* ===== FOOTER ===== */
+footer{
+  border-top:var(--line);
+  margin:64px 8px;          /* inset from edges like header */
+  padding:24px 0;
+  background:var(--bg);
+}
+.footbar{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px; flex-wrap:wrap;
+}
+.foot-brand{display:flex; align-items:center; gap:10px}
+.foot-nav{display:flex; gap:14px; flex-wrap:wrap; align-items:center}
+.foot-nav a{ text-decoration:none; }
+.foot-social{display:flex; gap:10px}
+.social{display:inline-flex; align-items:center; justify-content:center; padding:6px 8px; border:var(--line);}
+
+/* small screens: stack */
+@media (max-width:700px){
+  .footbar{flex-direction:column; align-items:flex-start}
+}
 
 /* ===================== RESPONSIVE ===================== */
 @media (max-width:820px){
